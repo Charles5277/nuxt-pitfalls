@@ -21,7 +21,7 @@ Each folder has a `README.md` (what happened, the reproduction, the convention t
 that exits `0` when the pitfall reproduces.
 
 ## Run
-Requirements: Node.js 22+, pnpm, and a Chrome/Chromium binary for the browser-based repros (02–04).
+Requirements: Node.js 22+, pnpm 12+ (see `packageManager`), and a Chrome/Chromium binary for the browser-based repros (02–04).
 
 ```sh
 pnpm install

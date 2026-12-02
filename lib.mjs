@@ -8,7 +8,14 @@ export const here = (meta) => dirname(fileURLToPath(meta.url))
 
 /** nuxt build (production, SSR) inside `dir`. */
 export function build(dir, env = {}) {
-  execFileSync('pnpm', ['exec', 'nuxt', 'build'], { cwd: dir, stdio: 'ignore', env: { ...process.env, ...env } })
+  const merged = { ...process.env, ...env }
+  for (const k of Object.keys(env)) if (env[k] === undefined) delete merged[k] // undefined = make sure it is NOT set
+  try {
+    execFileSync('pnpm', ['exec', 'nuxt', 'build'], { cwd: dir, stdio: 'pipe', env: merged })
+  } catch (e) {
+    process.stderr.write(String(e.stdout ?? '') + String(e.stderr ?? ''))
+    throw e
+  }
 }
 
 /** Start the built Nitro server; resolves once it answers HTTP. */
@@ -33,7 +40,7 @@ export async function serve(dir, port, env = {}) {
 
 /** Headless Chromium. Set CHROME_PATH to use an existing Chrome/Chromium instead of Playwright's download. */
 export function launch() {
-  return chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--no-sandbox'] })
+  return chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--no-sandbox'] }) // --no-sandbox: lets it run as root in containers/CI
 }
 
 export function report(reproduced, text) {

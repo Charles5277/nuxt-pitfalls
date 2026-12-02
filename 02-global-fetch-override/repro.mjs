@@ -19,5 +19,5 @@ console.log('plugin executed in the browser                          :', pluginR
 console.log('control: globalThis.$fetch(...) called explicitly       :', direct)
 console.log('header seen by the server, $fetch in a click handler:', viaClick)
 console.log('header seen by the server, useFetch on the client   :', viaUseFetch)
-report(pluginRan && direct === 'from-global-override' && (viaClick !== 'from-global-override' || viaUseFetch !== 'from-global-override'),
+report(pluginRan && direct === 'from-global-override' && viaClick !== 'from-global-override' && viaUseFetch !== 'from-global-override',
   'the plugin ran and the override works when globalThis.$fetch is called explicitly, but the auto-imported $fetch and useFetch never see it.')

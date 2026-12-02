@@ -1,10 +1,10 @@
 # 04 · Nuxt UI: one stray child next to named slots blanks the whole panel
 
 ## What bit us
-A dashboard page used `UDashboardPanel` with `#header` and `#body` slots. A closed `USlideover` was
+A page used `UDashboardPanel` with `#header` and `#body` slots. A closed `USlideover` was
 left as a direct child, outside any `<template #...>`. In production the content area was completely
 empty: no header, no body, no error, nothing in the console, typecheck and lint green, API calls 200.
-It went unnoticed for weeks.
+It went unnoticed for a long time.
 
 Cause: in `UDashboardPanel` the `header`/`body`/`footer` slots are the **fallback content of the default
 slot**. Vue compiles any non-`<template>` child into the default slot, so the default slot exists and the whole
@@ -26,4 +26,4 @@ PITFALL REPRODUCED: ...
 - For components whose named slots sit inside the default slot (`UDashboardPanel` and similar), children are
   **either** all in named `<template #...>` blocks **or** all in the default slot. Never mixed.
 - Overlays (`USlideover`, `UModal`) go inside `#body` (or a named slot), never as a loose child.
-- A pre-commit check scans templates for this mix, because neither Vue nor lint warns about it.
+- Neither Vue nor lint warns about this mix, so we added our own template check for it (not included here).

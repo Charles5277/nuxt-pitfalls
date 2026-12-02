@@ -1,7 +1,7 @@
 import { build, serve, here, report } from '../lib.mjs'
 
 const dir = here(import.meta)
-build(dir) // API_SECRET / NUXT_GOOD_SECRET are NOT set at build time (like a CI build)
+build(dir, { API_SECRET: undefined, NUXT_GOOD_SECRET: undefined }) // API_SECRET / NUXT_GOOD_SECRET are NOT set at build time (like a CI build)
 const srv = await serve(dir, 3102, { API_SECRET: 's3cr3t', NUXT_GOOD_SECRET: 's3cr3t' }) // set at runtime (like prod)
 const cfg = await (await fetch(srv.base + '/api/config')).json()
 srv.stop()
