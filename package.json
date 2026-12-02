@@ -1,0 +1,11 @@
+{
+  "name": "nuxt-pitfalls",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  },
+  "scripts": {
+    "repro:all": "pnpm -r --workspace-concurrency=1 run repro"
+  }
+}

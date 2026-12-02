@@ -1,0 +1,23 @@
+import { build, serve, launch, here, report, sleep } from '../lib.mjs'
+
+const dir = here(import.meta)
+build(dir)
+const srv = await serve(dir, 3103)
+const browser = await launch()
+const page = await browser.newPage()
+await page.goto(srv.base + '/', { waitUntil: 'networkidle' })
+await page.click('#click')
+await page.click('#later')
+await sleep(500)
+const viaClick = await page.textContent('#click-result')
+const viaUseFetch = await page.textContent('#usefetch-result')
+const pluginRan = await page.evaluate(() => (window).__pluginRan === true)
+const direct = await page.evaluate(async () => (await (globalThis).$fetch('/api/echo')).token)
+await browser.close()
+srv.stop()
+console.log('plugin executed in the browser                          :', pluginRan)
+console.log('control: globalThis.$fetch(...) called explicitly       :', direct)
+console.log('header seen by the server, $fetch in a click handler:', viaClick)
+console.log('header seen by the server, useFetch on the client   :', viaUseFetch)
+report(pluginRan && direct === 'from-global-override' && (viaClick !== 'from-global-override' || viaUseFetch !== 'from-global-override'),
+  'the plugin ran and the override works when globalThis.$fetch is called explicitly, but the auto-imported $fetch and useFetch never see it.')

@@ -1,0 +1,12 @@
+{
+  "name": "02-global-fetch-override",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "repro": "node repro.mjs"
+  },
+  "dependencies": {
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.46"
+  }
+}

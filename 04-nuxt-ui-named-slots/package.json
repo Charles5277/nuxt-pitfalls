@@ -1,0 +1,14 @@
+{
+  "name": "04-nuxt-ui-named-slots",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "repro": "node repro.mjs"
+  },
+  "dependencies": {
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.46",
+    "@nuxt/ui": "^4.13.1",
+    "tailwindcss": "^4.0.0"
+  }
+}
